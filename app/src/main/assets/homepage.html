@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OldNetPlay</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #000000;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #888888;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+        .engines {
+            margin-bottom: 15px;
+        }
+        .engines a {
+            display: inline-block;
+            background: #333333;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 12px;
+            margin: 3px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+        .search-box {
+            margin-bottom: 25px;
+        }
+        .search-box input {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #444444;
+            background: #222222;
+            color: #ffffff;
+        }
+        .search-box button {
+            padding: 10px 15px;
+            font-size: 14px;
+            background: #ffffff;
+            color: #000000;
+            border: none;
+        }
+        .section-title {
+            color: #666666;
+            font-size: 12px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .links {
+            margin-top: 10px;
+        }
+        .links a {
+            display: inline-block;
+            width: 30%;
+            background: #1a1a1a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 5px;
+            margin: 5px 1%;
+            font-size: 13px;
+        }
+        .footer {
+            margin-top: 30px;
+            color: #444444;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">OldNetPlay</div>
+    <div class="subtitle">让老手机再能上网一次</div>
+
+    <div class="engines">
+        <a href="https://www.baidu.com/s?wd=" onclick="setEngine(this)">百度</a>
+        <a href="https://www.sogou.com/web?query=" onclick="setEngine(this)">搜狗</a>
+        <a href="https://www.so.com/s?q=" onclick="setEngine(this)">360</a>
+        <a href="https://www.bing.com/search?q=" onclick="setEngine(this)">必应</a>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="输入搜索内容">
+        <button onclick="search()">搜索</button>
+    </div>
+
+    <div class="section-title">老软件/老网站</div>
+    <div class="links">
+        <a href="https://oldpods.cn">老豆荚</a>
+        <a href="https://oldapps.cn">老应用</a>
+        <a href="https://pfandroidapps.lovestoblog.com/?i=1">PF安卓应用</a>
+        <a href="https://yuzuoappslite.mysxl.cn/">雨泽应用</a>
+        <a href="https://www.coolapk.com">酷安</a>
+        <a href="https://www.wandoujia.com">豌豆荚</a>
+        <a href="https://sj.qq.com">应用宝</a>
+        <a href="https://app.mi.com">小米应用</a>
+        <a href="https://m.360.cn">360手机</a>
+    </div>
+
+    <div class="section-title">常用网站</div>
+    <div class="links">
+        <a href="https://www.bing.com">必应</a>
+        <a href="https://www.so.com">360搜索</a>
+        <a href="https://www.taobao.com">淘宝</a>
+        <a href="https://www.jd.com">京东</a>
+        <a href="https://www.bilibili.com">哔哩哔哩</a>
+        <a href="https://www.agedm.io">AGE动漫</a>
+        <a href="https://app.age-dm.com.cn/zh">AGE动漫镜像</a>
+    </div>
+
+    <div class="section-title">成人教育平台</div>
+    <div class="links">
+        <a href="https://ce.esnai.net/h5/pages/homepage/homepage">上海国家会计学院</a>
+        <a href="https://www.icourse163.org">中国大学MOOC</a>
+        <a href="https://www.xuetangx.com">学堂在线</a>
+        <a href="https://www.icourses.cn">爱课程</a>
+    </div>
+
+    <div class="footer">
+        OldNetPlay v1.0.0 | ThanksPlay
+    </div>
+
+    <script>
+        var currentEngine = 'https://www.baidu.com/s?wd=';
+        
+        function setEngine(el) {
+            currentEngine = el.href;
+            return false;
+        }
+
+        function search() {
+            var query = document.getElementById('searchInput').value;
+            if (query && query.length > 0) {
+                query = query.replace(/^\s+|\s+$/g, '');
+                if (query) {
+                    window.location.href = currentEngine + encodeURIComponent(query);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
